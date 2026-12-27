@@ -1,0 +1,354 @@
+/* Self-hosted bold wide display font + clean sans-serif (zero external CDN requests; CSP font-src 'self') */
+@import "@fontsource/unbounded/600.css";
+@import "@fontsource/unbounded/700.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-surface-base: #0e0f12;
+  --color-surface-alt: #15171b;
+  --color-surface-card: #17191e;
+  --color-surface-card-alt: #1c1f25;
+  --color-surface-input: #1c1e23;
+  --color-border-input: #6b7078;
+  --color-ink-heading: #ffffff;
+  --color-ink-body: #d6d8dc;
+  --color-ink-secondary: #b4b7be;
+  --color-ink-link: #e5e7eb;
+  --color-accent-crimson: #c1121f;
+  --color-accent-crimson-hover: #9e0e19;
+  --color-divider-rule: rgba(180, 183, 190, 0.24);
+}
+
+@layer base {
+  :root,
+  html {
+    color-scheme: dark;
+    background-color: #0e0f12;
+    color: #d6d8dc;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    scrollbar-color: #6b7078 #0e0f12;
+  }
+
+  body {
+    background-color: #0e0f12;
+    color: #d6d8dc;
+    overflow-x: clip;
+  }
+
+  /* Guarantee solid dark navigation shell and white text/icons regardless of OS theme */
+  header {
+    background-color: #0e0f12;
+    color: #ffffff;
+  }
+
+  header a,
+  header a:visited,
+  header button,
+  nav a,
+  nav a:visited,
+  nav button {
+    color: #ffffff;
+  }
+
+  /* Prevent browser default dark-blue/purple link colors on dark backgrounds */
+  a,
+  a:visited {
+    color: #e5e7eb;
+  }
+
+  button {
+    color: #e5e7eb;
+  }
+
+  /* Optical compensation for light text on dark charcoal surfaces */
+  p,
+  li,
+  td,
+  th {
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #ffffff;
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Force dark-safe native form controls and dropdown option menus in light & dark device themes */
+  input:not([type="range"]),
+  select,
+  textarea {
+    color-scheme: dark;
+    background-color: #1c1e23;
+    color: #ffffff;
+    border-color: #6b7078;
+  }
+
+  input:not([type="range"])::placeholder,
+  textarea::placeholder {
+    color: #b4b7be;
+    opacity: 1;
+  }
+
+  select option,
+  select optgroup {
+    background-color: #1c1e23;
+    color: #ffffff;
+  }
+
+  /* Keep native date picker icon crisp white on dark input surfaces */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(1);
+    cursor: pointer;
+    opacity: 1;
+  }
+
+  /* Prevent browser autofill from painting light backgrounds or dark text */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #1c1e23 inset;
+    caret-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft overhead studio-light glow reflecting off glossy dark paint */
+.studio-glow {
+  position: relative;
+  background-image: radial-gradient(
+    ellipse 70% 42% at 50% 0%,
+    rgba(242, 242, 240, 0.065) 0%,
+    rgba(167, 169, 174, 0.025) 40%,
+    transparent 72%
+  );
+}
+
+/* Very faint pure-CSS carbon-fibre micro-weave (used ONLY on Services and Booking sections) */
+.carbon-surface {
+  background-image:
+    radial-gradient(
+      ellipse 70% 42% at 50% 0%,
+      rgba(242, 242, 240, 0.06) 0%,
+      rgba(167, 169, 174, 0.02) 40%,
+      transparent 72%
+    ),
+    linear-gradient(27deg, rgba(255, 255, 255, 0.018) 5px, transparent 5px),
+    linear-gradient(207deg, rgba(255, 255, 255, 0.018) 5px, transparent 5px),
+    linear-gradient(27deg, rgba(0, 0, 0, 0.14) 5px, transparent 5px),
+    linear-gradient(207deg, rgba(0, 0, 0, 0.14) 5px, transparent 5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.01) 10px, transparent 10px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px,
+    20px 20px;
+  background-position:
+    0 0,
+    0 5px,
+    10px 0,
+    0 10px,
+    10px 5px,
+    0 0;
+}
+
+/* Alternating section surfaces */
+.section-base {
+  background-color: #0e0f12;
+  border-bottom: 1px solid rgba(167, 169, 174, 0.2);
+}
+
+.section-alt {
+  background-color: #15171b;
+  border-bottom: 1px solid rgba(167, 169, 174, 0.2);
+}
+
+/* Consistent container width and vertical rhythm across every route */
+.section-shell {
+  margin-inline: auto;
+  max-width: 1200px;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-shell {
+    padding-inline: 2rem;
+  }
+}
+
+/* Slow, restrained hero light sweep (compositor-only transform) */
+@keyframes hero-light-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-sweep {
+  position: absolute;
+  inset: -15% auto -15% 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    rgba(242, 242, 240, 0) 0%,
+    rgba(242, 242, 240, 0.08) 50%,
+    rgba(242, 242, 240, 0) 100%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: hero-light-sweep 11s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+/* Subtle gloss reflection sweep on service cards (hover, focus-visible, tap/active) */
+.gloss-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gloss-card::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    rgba(242, 242, 240, 0) 0%,
+    rgba(242, 242, 240, 0.065) 48%,
+    rgba(242, 242, 240, 0) 100%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gloss-card:hover::after,
+.gloss-card:focus-within::after,
+.gloss-card:active::after {
+  transform: translate3d(420%, 0, 0);
+}
+
+/* Scroll-revealed timeline animation (compositor-only opacity + transform) */
+.timeline-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Light hero copy entrance */
+@keyframes subtle-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: subtle-rise 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-sweep {
+    animation: none;
+    display: none;
+  }
+
+  .gloss-card::after {
+    display: none;
+  }
+
+  .timeline-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Accessible range input overlay styling for the Before/After slider */
+.compare-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 0;
+}
+
+.compare-range::-moz-range-thumb {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border: 0;
+}
